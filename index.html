@@ -175,7 +175,7 @@ function configureSimpleMax(){
  syncSimpleMode();
 }
 function renderBinary(){
- const box=$('binaryRows');box.replaceChildren();const r=chosen();const title=$('paperTitle');title.hidden=!gRows.length;title.textContent=gRows.length&&r?[r.univ,r.faculty,r.year+'年度',r.method,(/数学②/.test(gBasis)?'数学②':/数学①/.test(gBasis)?'数学①':val('gTemplate')==='n0'?'数学①':val('gTemplate')==='n1'?'数学②':'')].filter(Boolean).join(' ／ '):'';
+ const box=$('binaryRows');box.replaceChildren();const r=chosen();const title=$('paperTitle');title.hidden=!gRows.length;title.textContent=gRows.length&&r?[r.univ,r.faculty,r.year+'年度',r.method,(val('gTemplate')==='n0'?'数学①':val('gTemplate')==='n1'?'数学②':/数学②/.test(gBasis)?'数学②':/数学①/.test(gBasis)?'数学①':'')].filter(Boolean).join(' ／ '):'';
  if(!gRows.length){
   const msg=document.createElement('p');msg.className='note';msg.textContent=!chosen()?'大学・学部・年度・試験方式を選択してください。':Array.from($('gTemplate').options).some(o=>o.value!=='custom'&&!o.disabled)?'受験した数学を選択してください。':'この入試の年度別設問データは未登録です。講師用設定で登録できます。';box.append(msg);return
  }
